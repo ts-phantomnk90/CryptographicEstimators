@@ -21,7 +21,7 @@
 
 
 from ..base_problem import BaseProblem
-from math import comb, inf, log2
+from math import comb, log2
 from sage.all import GF
 from .sd_constants import *
 
@@ -83,25 +83,22 @@ class SDProblem(BaseProblem):
         Returns the logarithm of the expected number of existing solutions to the problem
 
         """
-        # TODO fix for fq
-        n, k, w, _ = self.get_parameters()
+        n, k, w = self.get_parameters()
         return log2(comb(n, w)) - (n - k)
 
     def __repr__(self):
         """
         """
-        n, k, w, _ = self.get_parameters()
+        n, k, w  = self.get_parameters()
         rep = "syndrome decoding problem with (n,k,w) = " \
-              + "(" + str(n) + "," + str(k) + "," + str(w) + ") over " + str(self.baseField)
-
+              + "(" + str(n) + "," + str(k) + "," + str(w) + ")"
         return rep
 
     def get_parameters(self):
         """
-        Returns the ISD paramters n, k, w, q
+        Returns the ISD paramters n, k, w
         """
         n = self.parameters[SD_CODE_LENGTH]
         k = self.parameters[SD_CODE_DIMENSION]
         w = self.parameters[SD_ERROR_WEIGHT]
-        q = self.baseField.characteristic()
-        return n, k, w, q
+        return n, k, w

@@ -47,7 +47,7 @@ class SDAlgorithm(BaseAlgorithm):
         self.scipy_model = None
         self.full_domain = kwargs.get("full_domain", False)
         self._current_minimum_for_early_abort = inf
-        n, k, _, _ = self.problem.get_parameters()
+        n, k, _  = self.problem.get_parameters()
         self.set_parameter_ranges("r", 0, n - k)
 
     @optimal_parameter
@@ -71,7 +71,7 @@ class SDAlgorithm(BaseAlgorithm):
         """
         returns `true` if `parameters` is an invalid parameter set
         """
-        return NotImplementedError
+        raise NotImplementedError
 
     def _is_early_abort_possible(self, time_lower_bound: float):
         """
