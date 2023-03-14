@@ -43,7 +43,7 @@ class SDAlgorithm(BaseAlgorithm):
         self.scipy_model = None
         self.full_domain = kwargs.get("full_domain", False)
         self._current_minimum_for_early_abort = inf
-        n, k, _, _ = self.problem.get_parameters()
+        n, k, _  = self.problem.get_parameters()
         self.set_parameter_ranges("r", 0, n - k)
 
     @optimal_parameter
@@ -67,7 +67,7 @@ class SDAlgorithm(BaseAlgorithm):
         """
         returns `true` if `parameters` is an invalid parameter set
         """
-        return NotImplementedError
+        raise NotImplementedError
 
     def _find_optimal_parameters(self):
         """
@@ -200,7 +200,7 @@ class SDAlgorithm(BaseAlgorithm):
         wf_time, wf_memory, par = model.get_time_memory_and_parameters(
             parameters=parameters)
         self._optimal_parameters.update(par)
-        n, _, _, _ = self.problem.get_parameters()
+        n, _, _ = self.problem.get_parameters()
         return wf_time*n, wf_memory*n
 
     def _get_verbose_information(self):
