@@ -37,7 +37,7 @@ class RegularISDEnum(RegSDAlgorithm):
         n, k, w = self.problem.get_parameters()
 
         self.set_parameter_ranges("p", 0, 30)
-        self.set_parameter_ranges("l", 0, n-k)
+        self.set_parameter_ranges("ell", 0, n-k)
     @optimal_parameter
     def p(self):
         """
@@ -90,13 +90,12 @@ class RegularISDEnum(RegSDAlgorithm):
 
         n, k, w = self.problem.get_parameters()
         k_prime = k - w
-        for p in range(new_ranges["p"]["min"], min(w // 2, new_ranges["p"]["max"]), 2):
-            L1_approx = max(1, log2(binomial(r_int(w / 2), p // 2)) +log2(k_prime / w) * (p / 2))
-            ell = log2(L1_approx)
-            ell_min = ceil(ell * 0.5)
-            ell_max = min(r_int(ell * 1.5), n - k_prime)
+        for p in range(new_ranges["p"]["min"], min(w // 2, new_ranges["p"]["max"]+1), 2):
+            ell_approx = max(1, log2(binomial(r_int(w / 2), p // 2)) +log2(k_prime / w) * (p / 2))
+            ell_min = r_int(ell_approx * 0.5)
+            ell_max = min(r_int(ell_approx * 1.5), n - k_prime)
 
-            for l in range(max(new_ranges["l"]["min"],ell_min), min(ell_max, new_ranges["l"]["max"])):
+            for ell in range(max(new_ranges["ell"]["min"],ell_min), min(ell_max, new_ranges["ell"]["max"]+1)):
                 indices = {"p": p, "ell": ell}
                 if self._are_parameters_invalid(indices):
                     continue
@@ -126,31 +125,9 @@ class RegularISDEnum(RegSDAlgorithm):
             v / b) * p + log2(1 - v / b) * (w - p)
 
         # cost of one iteration
-        L = log2(binomial(r_int(w / 2), p / 2)) + log2(v) * (p / 2)
+        L = log2(binomial(r_int(w / 2), p // 2)) + log2(v) * (p / 2)
         T_iter = max(log2(n - k_prime) * 2, 1 + L, L * 2 - ell)
 
         # overall cost
         time = T_iter - p_iter
         return time, L
-
-    def _compute_time_complexity(self, parameters: dict):
-        """
-        Return the time complexity of the algorithm for a given set of parameters
-
-        INPUT:
-
-        - ``parameters`` -- dictionary including the parameters
-
-        """
-        return self._compute_time_and_memory_complexity(parameters)[0]
-
-    def _compute_memory_complexity(self, parameters: dict):
-        """
-        Return the memory complexity of the algorithm for a given set of parameters
-
-        INPUT:
-
-        - ``parameters`` -- dictionary including the parameters
-
-        """
-        return self._compute_time_and_memory_complexity(parameters)[1]
