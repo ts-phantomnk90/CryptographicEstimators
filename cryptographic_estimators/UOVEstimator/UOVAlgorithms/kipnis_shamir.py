@@ -48,7 +48,6 @@ class KipnisShamir(UOVAlgorithm):
         if n <= 2 * m:
             raise ValueError('n should be greater than 2 * m')
 
-
         self._name = "Kipnis-Shamir"
         self._gray_code_eval_cost = kwargs.get("gray_code_eval_cost", log2(n))
         self._attack_type = "forgery"
@@ -73,7 +72,7 @@ class KipnisShamir(UOVAlgorithm):
         n, m, q = self.problem.get_parameters()
         gray_code_eval_cost = self._gray_code_eval_cost
         time = (n - 2*m) * log2(q) 
-        time += log2(2 * (gray_code_eval_cost ** 2) + )
+        time += log2(2 * (self._gray_code_eval_cost ** 2) + self._gray_code_eval_cost)
 
         return time + log2(n)
 
