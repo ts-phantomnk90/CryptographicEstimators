@@ -31,7 +31,7 @@ class KipnisShamir(UOVAlgorithm):
     INPUT:
 
     - ``problem`` -- an instance of the UOVProblem class
-    - ``r`` -- logarithm of the cost to evaluate one polynomial using Gray-code enumeration (default: log(n))
+    - ``gray_code_eval_cost`` -- logarithm of the cost to evaluate one polynomial using Gray-code enumeration (default: log(n))
     - ``memory_access`` -- specifies the memory access cost model (default: 0, choices: 0 - constant, 1 - logarithmic, 2 - square-root, 3 - cube-root or deploy custom function which takes as input the logarithm of the total memory usage)
     - ``complexity_type`` -- complexity type to consider (0: estimate, 1: tilde O complexity, default: 0)
 
@@ -43,18 +43,14 @@ class KipnisShamir(UOVAlgorithm):
     def __init__(self, problem: UOVProblem, **kwargs):
         super().__init__(problem, **kwargs)
 
-        n, m, q = self.problem.get_parameters()
-        if not is_power_of_two(q):
-            raise ValueError(
-                "the order of finite field q must be a power of 2")
+        n, m, _ = self.problem.get_parameters()
         
         if n <= 2 * m:
             raise ValueError('n should be greater than 2 * m')
 
 
         self._name = "Kipnis-Shamir"
-        n = problem.npolynomials()
-        self._r = kwargs.get("r", log2(n))
+        self._gray_code_eval_cost = kwargs.get("gray_code_eval_cost", log2(n))
         self._attack_type = "forgery"
 
     def _compute_time_complexity(self, parameters: dict):
@@ -75,9 +71,9 @@ class KipnisShamir(UOVAlgorithm):
 
         """
         n, m, q = self.problem.get_parameters()
-        r = self._r
+        gray_code_eval_cost = self._gray_code_eval_cost
         time = (n - 2*m) * log2(q) 
-        time += log2(2 * (r ** 2) + r)
+        time += log2(2 * (gray_code_eval_cost ** 2) + )
 
         return time + log2(n)
 
