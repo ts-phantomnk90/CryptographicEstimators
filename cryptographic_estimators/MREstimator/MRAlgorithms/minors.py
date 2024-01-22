@@ -20,7 +20,7 @@ from ...MREstimator.mr_problem import MRProblem
 from ...base_algorithm import optimal_parameter
 from math import log2, ceil
 from math import comb as binomial
-from .mr_helper import minors_polynomial
+from ..mr_helper import minors_polynomial
 from ..mr_constants import MR_NUMBER_OF_KERNEL_VECTORS_TO_GUESS, MR_NUMBER_OF_COEFFICIENTS_TO_GUESS
 
 
@@ -33,7 +33,7 @@ class Minors(MRAlgorithm):
 
     - ``problem`` -- an instance of the MRProblem class
     - ``w`` -- linear algebra constant (default: 3)
-    - ``theta`` -- exponent of the conversion factor (default: 2.81)
+    - ``theta`` -- exponent of the conversion factor (default: 2)
 
     EXAMPLES::
 
@@ -110,7 +110,6 @@ class Minors(MRAlgorithm):
             elif time_mem == "memory":
                 out = 2 * log2(binomial(k_reduced + D, D))
         return out
-
 
     def _compute_time_complexity(self, parameters: dict):
         """
